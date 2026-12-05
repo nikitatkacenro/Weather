@@ -1,0 +1,256 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.weather-app {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  color: white;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.25),
+      rgba(0, 0, 0, 0.35)
+    ),
+    url("/weather-bg.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+.top-controls {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.unit-select {
+  padding: 10px 15px;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  outline: none;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.unit-select option {
+  color: black;
+}
+
+
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.search-form input {
+  width: 190px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.search-form input::placeholder {
+  color: white;
+}
+
+.search-form button {
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 30px;
+  color: white;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.search-form button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+
+.date-display {
+  width: fit-content;
+  margin: 45px auto 110px;
+  padding: 12px 80px;
+  text-align: center;
+  font-size: 17px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+}
+
+
+
+.weather-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-weather {
+  width: 500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 55px;
+}
+
+.city-name {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.temperature-row {
+  display: flex;
+  align-items: center;
+}
+
+.temperature-row h1 {
+  font-size: 70px;
+  font-weight: 700;
+}
+
+.weather-icon {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.weather-description {
+  font-size: 27px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: capitalize;
+}
+
+
+
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 510px;
+  padding: 15px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.detail-item strong {
+  font-size: 18px;
+}
+
+.detail-item span {
+  font-size: 15px;
+}
+
+
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 50px;
+}
+
+.alert {
+  width: fit-content;
+  max-width: 90%;
+  margin: 20px auto;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: rgba(180, 30, 30, 0.75);
+  color: white;
+}
+
+
+
+@media (max-width: 600px) {
+
+  .top-controls {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .search-form {
+    position: static;
+    transform: none;
+  }
+
+  .date-display {
+    margin: 35px auto 70px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .main-weather {
+    width: 90%;
+    margin-bottom: 40px;
+  }
+
+  .temperature-row h1 {
+    font-size: 55px;
+  }
+
+  .weather-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .weather-description {
+    font-size: 20px;
+  }
+
+  .weather-details {
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .detail-item strong {
+    font-size: 16px;
+  }
+
+  .detail-item span {
+    font-size: 13px;
+  }
+}
