@@ -1,24 +1,25 @@
+
 import { useState } from "react";
 
 function SearchBar({ onSearch }) {
-  const [location, setLocation] = useState("");
+  const [city, setCity] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (location.trim()) {
-      onSearch(location.trim());
-      setLocation("");
+    if (city.trim()) {
+      onSearch(city.trim());
+      setCity("");
     }
   };
 
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
+    <form className="search-bar" onSubmit={handleSubmit}>
       <input
         type="text"
         placeholder="Search Location"
-        value={location}
-        onChange={(e) => setLocation(e.target.value)}
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
       />
 
       <button type="submit">Search</button>

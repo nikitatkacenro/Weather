@@ -14,26 +14,44 @@ function App() {
   const [error, setError] = useState("");
 
   const getWeather = async (location, selectedUnit = unit) => {
+    if (!location || !location.trim()) {
+      setError("Please enter a city name.");
+      return;
+    }
+
+    if (!API_KEY) {
+      setError("API key is missing. Check your .env file.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
     try {
-      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(location)}&appid=${API_KEY}&units=${selectedUnit}&lang=en`;
+      const response = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
+          location,
+        )}&appid=${API_KEY}&units=${selectedUnit}&lang=en`,
+      );
 
-      const response = await fetch(url);
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message === "city not found"
-            ? "City not found. Try another location."
-            : data.message || "Something went wrong.",
-        );
+        throw new Error(data.message || "Weather request failed.");
       }
 
       setWeather(data);
     } catch (err) {
-      setError(err.message);
+      console.error("Weather error:", err);
+      setWeather(null);
+
+      if (err.message === "city not found") {
+        setError("City not found. Please try another city.");
+      } else if (err.message === "Invalid API key") {
+        setError("Invalid API key. Check your OpenWeatherMap key.");
+      } else {
+        setError(err.message || "Something went wrong.");
+      }
     } finally {
       setLoading(false);
     }
