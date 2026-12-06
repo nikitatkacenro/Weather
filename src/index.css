@@ -23,10 +23,9 @@ body {
   overflow: hidden;
   padding: 20px;
 
-background-image:
-  url("/weather-bg.jpg");
+  background-image: url("/weather-bg.jpg");
 
-background-size: cover;
+  background-size: cover;
 }
 
 .top-controls {
@@ -102,7 +101,6 @@ background-size: cover;
   background: rgba(255, 255, 255, 0.3);
 }
 
-
 .date-display {
   margin-top: 75px;
   padding: 13px 35px;
@@ -117,7 +115,6 @@ background-size: cover;
   border-radius: 5px;
   backdrop-filter: blur(10px);
 }
-
 
 .weather-card {
   width: min(900px, 100%);
@@ -178,7 +175,6 @@ background-size: cover;
   text-transform: capitalize;
 }
 
-
 .weather-details {
   width: fit-content;
   max-width: 100%;
@@ -211,8 +207,6 @@ background-size: cover;
   font-size: 17px;
 }
 
-
-
 .status-message,
 .error-message {
   margin-top: 40px;
@@ -225,7 +219,6 @@ background-size: cover;
   background: rgba(180, 30, 30, 0.8);
   border-radius: 10px;
 }
-
 
 @media (max-width: 650px) {
   .weather-app {
