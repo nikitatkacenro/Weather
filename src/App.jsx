@@ -58,7 +58,7 @@ function App() {
   };
 
   useEffect(() => {
-    getWeather("London");
+    getWeather("Minsk");
   }, []);
 
   const handleSearch = (city) => {
